@@ -24,16 +24,14 @@ export const CreateSession = () => {
     { id: "picksPlan", label: t("picksPlan") },
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !consequence || !adminName) return;
-    
+
     const durationNum = hasDuration && duration ? parseInt(duration) : undefined;
-    const code = createSession(name, consequence, liveRanking, durationNum, adminName);
-    
-    // Save admin name to session storage
+    const code = await createSession(name, consequence, liveRanking, durationNum, adminName);
+
     sessionStorage.setItem(`offthetable_user_${code.toUpperCase()}`, adminName);
-    
     navigate(`/room/${code}?role=host`);
   };
 
